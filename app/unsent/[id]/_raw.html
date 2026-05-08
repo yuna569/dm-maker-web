@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Highlink - Influencer Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#1c1b1b",
+                        "primary-fixed": "#e5e2e1",
+                        "background": "#fdf8f8",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "inverse-surface": "#313030",
+                        "surface-container": "#f1edec",
+                        "primary": "#000000",
+                        "tertiary": "#000000",
+                        "secondary-container": "#9bf1c4",
+                        "surface": "#fdf8f8",
+                        "on-secondary-container": "#0f714c",
+                        "surface-container-high": "#ebe7e6",
+                        "on-primary-fixed-variant": "#474646",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-bright": "#fdf8f8",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f7f3f2",
+                        "on-surface-variant": "#444748",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#cac6c3",
+                        "on-tertiary-container": "#868381",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#005235",
+                        "on-secondary-fixed": "#002113",
+                        "on-tertiary-fixed-variant": "#484645",
+                        "on-background": "#1c1b1b",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#82d8ac",
+                        "tertiary-fixed": "#e6e1df",
+                        "surface-variant": "#e5e2e1",
+                        "inverse-on-surface": "#f4f0ef",
+                        "secondary-fixed": "#9ef4c7",
+                        "surface-container-highest": "#e5e2e1",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c4c7c7",
+                        "surface-dim": "#ddd9d8",
+                        "on-tertiary-fixed": "#1d1b1a",
+                        "outline": "#747878",
+                        "secondary": "#056c48",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#1c1b1b",
+                        "tertiary-container": "#1d1b1a",
+                        "surface-tint": "#5f5e5e",
+                        "on-primary-container": "#858383"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xl": "32px",
+                        "gutter": "20px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "margin": "24px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Inter"],
+                        "h1": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "h2": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h3": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #f7f7f4; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .flat-card {
+            border: 1px solid #d9d7cf;
+            background-color: #ffffff;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="bg-[#f7f7f4] dark:bg-zinc-950 text-[#111111] dark:text-zinc-100 font-['Inter'] text-sm font-medium tracking-tight docked full-width top-0 border-b border-[#d9d7cf] dark:border-zinc-800 flex justify-between items-center w-full px-4 h-14 z-50 sticky">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-xl" data-icon="insights">insights</span>
+<span class="text-xl font-black text-[#111111] dark:text-zinc-100 tracking-tighter">Highlink</span>
+</div>
+<button class="bg-primary text-on-primary px-4 py-1.5 rounded-lg text-label-sm hover:opacity-90 transition-opacity">Upload</button>
+</header>
+<main class="max-w-2xl mx-auto px-4 pt-6 pb-32">
+<!-- Profile Header Section -->
+<section class="flat-card rounded-xl p-6 mb-6">
+<div class="flex gap-5">
+<div class="flex flex-col items-center text-center w-full">
+<h1 class="font-h2 text-h2 text-on-surface mb-0.5">김서연 (Seoyeon)</h1>
+<p class="text-on-surface-variant font-label-md mb-3">@seo_yeon_lifestyle</p>
+<div class="flex gap-4 mb-4 justify-center">
+<div>
+<span class="block font-h3 text-h3">124K</span>
+<span class="text-label-sm text-on-surface-variant uppercase tracking-wider">Followers</span>
+</div>
+<div class="w-px h-8 bg-outline-variant self-center"></div>
+<div>
+<span class="block font-h3 text-h3">842</span>
+<span class="text-label-sm text-on-surface-variant uppercase tracking-wider">Posts</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant">
+<p class="text-body-md text-on-surface-variant leading-relaxed">
+                    디지털 노마드 | 라이프스타일 크리에이터 ✨<br/>
+                    여행, 카페, 패션 브이로그를 통해 일상의 소중함을 기록합니다.<br/>
+                    문의는 DM 혹은 비즈니스 메일로 부탁드려요. 📩
+                </p>
+</div>
+</section>
+<!-- Message Selection Section -->
+<section class="mb-6">
+<h2 class="text-label-sm text-on-surface-variant uppercase tracking-widest mb-3 px-1">Message Templates</h2>
+<div class="grid grid-cols-3 gap-2 bg-surface-container-high p-1 rounded-xl mb-4">
+<button class="bg-white text-on-surface font-label-md py-2.5 rounded-lg shadow-sm border border-outline-variant">
+                    템플릿 A (프라이빗)
+                </button>
+<button class="text-on-surface-variant font-label-md py-2.5 rounded-lg hover:bg-surface-container transition-colors">
+                    템플릿 B (일반)
+                </button>
+<button class="text-on-surface-variant font-label-md py-2.5 rounded-lg hover:bg-surface-container transition-colors">
+                    템플릿 C (매칭제안)
+                </button>
+</div>
+<div class="flat-card rounded-xl overflow-hidden">
+<div class="bg-surface-container-low px-4 py-2 border-b border-outline-variant flex justify-between items-center">
+<span class="text-label-sm text-on-surface-variant">Generated Message Content</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors" data-icon="edit_note">edit_note</span>
+</div>
+<div class="p-6 bg-white min-h-[200px]">
+<p class="text-body-md text-on-surface leading-relaxed whitespace-pre-wrap">안녕하세요 서연님! 평소 업로드해주시는 카페 투어 컨텐츠 너무 잘 보고 있습니다. 
+
+이번에 저희 브랜드에서 진행하는 '어반 시티 서머 컬렉션'의 무드가 서연님의 감각적인 피드와 완벽하게 어우러질 것 같아 조심스럽게 협업 제안 드립니다.
+
+혹시 가능하시다면 상세한 캠페인 가이드와 혜택 내용을 전달드리고 싶은데, 확인 부탁드려도 될까요? 
+
+감사합니다!
+Highlink 팀 드림.</p>
+</div>
+</div>
+</section>
+<!-- Action Bar (Sticky at bottom but above BottomNavBar) -->
+<div class="fixed bottom-16 left-0 w-full px-4 pb-4 pointer-events-none">
+<div class="max-w-2xl mx-auto flex gap-3 pointer-events-auto">
+<button class="flex-1 bg-primary text-on-primary py-4 rounded-xl font-label-md flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined" data-icon="content_copy">content_copy</span>
+                    메시지 복사
+                </button>
+<button class="flex-1 bg-white border border-outline text-on-surface py-4 rounded-xl font-label-md flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined" data-icon="open_in_new">open_in_new</span>
+                    인스타 열기
+                </button>
+</div>
+</div>
+<!-- Status Update Buttons -->
+<section class="mt-8">
+<h2 class="text-label-sm text-on-surface-variant uppercase tracking-widest mb-3 px-1 text-center">Update Status</h2>
+<div class="flex justify-center gap-3">
+<button class="flex flex-col items-center gap-1 group">
+<div class="w-14 h-14 rounded-full border border-outline-variant bg-white flex items-center justify-center group-hover:bg-secondary-container group-hover:border-on-secondary-container transition-all">
+<span class="material-symbols-outlined text-on-surface group-hover:text-on-secondary-container" data-icon="done_all">done_all</span>
+</div>
+<span class="text-label-sm text-on-surface-variant">전송 완료</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<div class="w-14 h-14 rounded-full border border-outline-variant bg-white flex items-center justify-center group-hover:bg-surface-container-highest group-hover:border-primary transition-all">
+<span class="material-symbols-outlined text-on-surface group-hover:text-primary" data-icon="business_center">business_center</span>
+</div>
+<span class="text-label-sm text-on-surface-variant">사업자</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<div class="w-14 h-14 rounded-full border border-outline-variant bg-white flex items-center justify-center group-hover:bg-error-container group-hover:border-error transition-all">
+<span class="material-symbols-outlined text-on-surface group-hover:text-error" data-icon="block">block</span>
+</div>
+<span class="text-label-sm text-on-surface-variant">제외</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-white dark:bg-zinc-900 text-[#111111] dark:text-zinc-100 font-['Inter'] text-[11px] font-semibold uppercase tracking-wider fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-6 pb-safe border-t border-[#d9d7cf] dark:border-zinc-800">
+<a class="flex flex-col items-center justify-center text-[#111111] dark:text-white bg-zinc-100 dark:bg-zinc-800 rounded-lg py-1 w-16 tap-highlight-transparent transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="outbox">outbox</span>
+<span>Unsent</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 py-1 w-16 hover:text-[#111111] dark:hover:text-zinc-100 tap-highlight-transparent transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+<span>Sent</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 py-1 w-16 hover:text-[#111111] dark:hover:text-zinc-100 tap-highlight-transparent transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span>Business</span>
+</a>
+</nav>
+</body></html>

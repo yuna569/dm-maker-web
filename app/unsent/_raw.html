@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface": "#1c1b1b",
+            "primary-fixed": "#e5e2e1",
+            "background": "#fdf8f8",
+            "primary-fixed-dim": "#c8c6c5",
+            "inverse-surface": "#313030",
+            "surface-container": "#f1edec",
+            "primary": "#000000",
+            "tertiary": "#000000",
+            "secondary-container": "#9bf1c4",
+            "surface": "#fdf8f8",
+            "on-secondary-container": "#0f714c",
+            "surface-container-high": "#ebe7e6",
+            "on-primary-fixed-variant": "#474646",
+            "inverse-primary": "#c8c6c5",
+            "surface-bright": "#fdf8f8",
+            "on-tertiary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f7f3f2",
+            "on-surface-variant": "#444748",
+            "error": "#ba1a1a",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#cac6c3",
+            "on-tertiary-container": "#868381",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed-variant": "#005235",
+            "on-secondary-fixed": "#002113",
+            "on-tertiary-fixed-variant": "#484645",
+            "on-background": "#1c1b1b",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#82d8ac",
+            "tertiary-fixed": "#e6e1df",
+            "surface-variant": "#e5e2e1",
+            "inverse-on-surface": "#f4f0ef",
+            "secondary-fixed": "#9ef4c7",
+            "surface-container-highest": "#e5e2e1",
+            "error-container": "#ffdad6",
+            "outline-variant": "#c4c7c7",
+            "surface-dim": "#ddd9d8",
+            "on-tertiary-fixed": "#1d1b1a",
+            "outline": "#747878",
+            "secondary": "#056c48",
+            "on-primary-fixed": "#1c1b1b",
+            "on-error-container": "#93000a",
+            "primary-container": "#1c1b1b",
+            "tertiary-container": "#1d1b1a",
+            "surface-tint": "#5f5e5e",
+            "on-primary-container": "#858383"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "base": "4px",
+            "xl": "32px",
+            "gutter": "20px",
+            "sm": "8px",
+            "md": "16px",
+            "xs": "4px",
+            "margin": "24px",
+            "lg": "24px"
+          },
+          "fontFamily": {
+            "h3": ["Inter"],
+            "h1": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "h2": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "h3": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "h1": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "h2": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { background-color: #f7f7f4; color: #111111; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .status-badge-pending { background-color: #f1f1ee; color: #747878; border: 1px solid #d9d7cf; }
+    .card-border { border: 1px solid #d9d7cf; }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md text-on-surface selection:bg-secondary-container">
+<!-- TopAppBar -->
+<header class="bg-[#f7f7f4] dark:bg-zinc-950 text-[#111111] dark:text-zinc-100 docked full-width top-0 border-b border-[#d9d7cf] dark:border-zinc-800 flat no shadows flex justify-between items-center w-full px-4 h-14 z-50 fixed">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-xl" data-icon="insights">insights</span>
+<h1 class="text-xl font-black text-[#111111] dark:text-zinc-100 tracking-tighter">Highlink</h1>
+</div>
+<button class="font-['Inter'] text-sm font-medium tracking-tight bg-[#111111] text-white px-4 py-1.5 rounded-lg active:opacity-80 active:scale-[0.98] transition-all">Upload</button>
+</header>
+<main class="pt-14 pb-32 px-4 max-w-5xl mx-auto">
+<!-- Search Bar -->
+<div class="mt-6 mb-8">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-white border border-[#d9d7cf] rounded-xl py-4 pl-12 pr-4 focus:ring-0 focus:border-primary font-body-lg outline-none transition-all placeholder:text-on-surface-variant/50" placeholder="인플루언서 검색..." type="text"/>
+</div>
+</div>
+<!-- Stats Summary Section (Bento Style) -->
+<div class="grid grid-cols-3 gap-4 mb-8">
+<div class="bg-white card-border p-5 rounded-xl flex flex-col gap-1">
+<span class="text-label-sm text-on-surface-variant uppercase">전체 리스트</span>
+<span class="font-h1 text-primary">1,284</span>
+</div>
+<div class="bg-white card-border p-5 rounded-xl flex flex-col gap-1">
+<span class="text-label-sm text-on-surface-variant uppercase">전송 완료</span>
+<span class="font-h1 text-primary">842</span>
+</div>
+<div class="bg-secondary-container card-border p-5 rounded-xl flex flex-col gap-1">
+<span class="text-label-sm text-on-secondary-container uppercase">긍정 응답</span>
+<span class="font-h1 text-on-secondary-container">124</span>
+</div>
+</div>
+<!-- Title Section -->
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-h2 text-on-surface">미전송 목록</h2>
+<button class="text-label-md text-on-surface-variant flex items-center gap-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-base">filter_list</span>
+        필터
+      </button>
+</div>
+<!-- Scrollable List of Influencer Cards -->
+<div class="flex flex-col gap-4">
+<!-- Card 1 -->
+<div class="bg-white card-border p-4 rounded-xl flex items-center gap-4 hover:border-on-surface/20 transition-all cursor-pointer">
+<div class="flex-grow min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-h3 text-on-surface truncate">김아린</h3>
+<span class="status-badge-pending text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Pending</span>
+</div>
+<div class="flex flex-wrap gap-x-3 gap-y-1">
+<span class="text-label-sm text-on-surface-variant">@arin_daily</span>
+<span class="text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">group</span> 24.5k
+            </span>
+<span class="text-label-sm text-secondary font-bold">Beauty</span>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-on-surface">chevron_right</span>
+</button>
+</div>
+<!-- Card 2 -->
+<div class="bg-white card-border p-4 rounded-xl flex items-center gap-4 hover:border-on-surface/20 transition-all cursor-pointer">
+<div class="flex-grow min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-h3 text-on-surface truncate">박지훈</h3>
+<span class="status-badge-pending text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Pending</span>
+</div>
+<div class="flex flex-wrap gap-x-3 gap-y-1">
+<span class="text-label-sm text-on-surface-variant">@jihoon_fits</span>
+<span class="text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">group</span> 12.8k
+            </span>
+<span class="text-label-sm text-secondary font-bold">Fashion</span>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-on-surface">chevron_right</span>
+</button>
+</div>
+<!-- Card 3 -->
+<div class="bg-white card-border p-4 rounded-xl flex items-center gap-4 hover:border-on-surface/20 transition-all cursor-pointer">
+<div class="flex-grow min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-h3 text-on-surface truncate">이민서</h3>
+<span class="status-badge-pending text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Pending</span>
+</div>
+<div class="flex flex-wrap gap-x-3 gap-y-1">
+<span class="text-label-sm text-on-surface-variant">@minseo_vlog</span>
+<span class="text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">group</span> 45.2k
+            </span>
+<span class="text-label-sm text-secondary font-bold">Lifestyle</span>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-on-surface">chevron_right</span>
+</button>
+</div>
+<!-- Card 4 -->
+<div class="bg-white card-border p-4 rounded-xl flex items-center gap-4 hover:border-on-surface/20 transition-all cursor-pointer">
+<div class="flex-grow min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-h3 text-on-surface truncate">최준호</h3>
+<span class="status-badge-pending text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Pending</span>
+</div>
+<div class="flex flex-wrap gap-x-3 gap-y-1">
+<span class="text-label-sm text-on-surface-variant">@junho_tech</span>
+<span class="text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">group</span> 8.9k
+            </span>
+<span class="text-label-sm text-secondary font-bold">Tech</span>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-on-surface">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 bg-[#111111] text-white flex items-center gap-2 px-6 py-4 rounded-full shadow-lg active:scale-95 transition-all z-40">
+<span class="font-label-md">Start Outreach</span>
+<span class="material-symbols-outlined">send</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 px-6 pb-safe bg-white dark:bg-zinc-900 text-[#111111] dark:text-zinc-100 docked full-width bottom-0 border-t border-[#d9d7cf] dark:border-zinc-800 flat no shadows tap-highlight-transparent transition-all duration-200">
+<!-- Unsent (Active) -->
+<a class="flex flex-col items-center justify-center text-[#111111] dark:text-white bg-zinc-100 dark:bg-zinc-800 rounded-lg py-1 w-16" href="#">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">outbox</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-wider mt-0.5">Unsent</span>
+</a>
+<!-- Sent (Inactive) -->
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 py-1 w-16 hover:text-[#111111] dark:hover:text-zinc-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">send</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-wider mt-0.5">Sent</span>
+</a>
+<!-- Business (Inactive) -->
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 py-1 w-16 hover:text-[#111111] dark:hover:text-zinc-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">storefront</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-wider mt-0.5">Business</span>
+</a>
+</nav>
+</body></html>
